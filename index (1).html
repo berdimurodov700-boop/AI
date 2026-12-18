@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mone — Juda aqlli sun'iy intellekt</title>
+  <meta name="description" content="Mone — yozing yoki ovoz bilan gaplashing. Juda aqlli sun'iy intellekt yordamchi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="aurora"><span></span><span></span><span></span></div>
+  <div class="grid-bg"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#top" class="logo"><span class="logo-orb"></span>Mone</a>
+    <nav>
+      <a href="#imkoniyatlar">Imkoniyatlar</a>
+      <a href="#chat">Suhbat</a>
+      <a href="#ovoz">Ovozli</a>
+      <a href="#narxlar">Narxlar</a>
+    </nav>
+    <div class="nav-actions">
+      <span id="userBadge" class="user-badge" hidden></span>
+      <button id="authBtn" class="btn btn-small">Ro'yxatdan o'tish</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="pill"><i></i> Yangi avlod sun'iy intellekti</span>
+      <h1>Gaplashing. Yozing.<br><span class="grad">Mone tushunadi.</span></h1>
+      <p class="hero-text">
+        Mone — savollaringizga javob beradigan, hisoblaydigan, tushuntiradigan va
+        siz bilan ovoz orqali suhbatlashadigan aqlli yordamchi.
+      </p>
+      <div class="hero-buttons">
+        <a href="#chat" class="btn">Suhbatni boshlash</a>
+        <a href="#ovoz" class="btn btn-ghost">🎙️ Ovoz bilan gaplashish</a>
+      </div>
+    </section>
+
+    <!-- IMKONIYATLAR -->
+    <section id="imkoniyatlar" class="section">
+      <h2>Mone nimalarga qodir?</h2>
+      <p class="section-sub">Kundalik ishdan murakkab vazifalargacha yordam beradi.</p>
+      <div class="cards">
+        <article class="card"><div class="icon">💬</div><h3>Aqlli suhbat</h3><p>Istalgan mavzuda erkin gaplashing, Mone kontekstni tushunadi.</p></article>
+        <article class="card"><div class="icon">🧮</div><h3>Hisoblash</h3><p>Misollarni yeching: <code>25*4+10</code> deb yozing, Mone hisoblaydi.</p></article>
+        <article class="card"><div class="icon">🎙️</div><h3>Ovozli suhbat</h3><p>Mikrofonga gapiring — Mone ovoz bilan javob beradi.</p></article>
+        <article class="card"><div class="icon">✍️</div><h3>Matn yozish</h3><p>Maqola, xat va postlarni kerakli uslubda tayyorlaydi.</p></article>
+        <article class="card"><div class="icon">💻</div><h3>Dasturlash</h3><p>Kod yozadi, xatolarni topadi va tushuntiradi.</p></article>
+        <article class="card"><div class="icon">🎓</div><h3>O'rgatish</h3><p>Har bir mavzuni sizning darajangizga mos tushuntiradi.</p></article>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="chat" class="section">
+      <h2>Mone bilan yozishing</h2>
+      <p class="section-sub">Savolingizni yozing va Enter bosing.</p>
+
+      <div class="chat glass">
+        <div class="chat-top">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="chat-title"><b class="online"></b> Mone · onlayn</span>
+          <button id="clearBtn" class="icon-btn" title="Suhbatni tozalash">🗑️</button>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <div class="suggestions" id="suggestions">
+          <button>Salom, sen kimsan?</button>
+          <button>25*4+10 nechiga teng?</button>
+          <button>Hozir soat necha?</button>
+          <button>Hazil aytib ber</button>
+        </div>
+
+        <form id="chatForm" class="chat-input" autocomplete="off">
+          <button type="button" id="micMini" class="icon-btn mic" title="Ovoz bilan yozish">🎙️</button>
+          <input id="chatInput" type="text" placeholder="Mone'ga savol yozing..." maxlength="500" required>
+          <button type="submit" class="btn btn-small">Yuborish ➤</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- OVOZLI SUHBAT -->
+    <section id="ovoz" class="section">
+      <h2>Birga gaplashamiz</h2>
+      <p class="section-sub">Tugmani bosing, gapiring — Mone eshitib, ovoz bilan javob beradi.</p>
+
+      <div class="voice glass">
+        <div class="orb-wrap">
+          <div class="orb" id="orb" data-state="idle">
+            <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+            <div class="core">
+              <div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+
+        <p id="voiceStatus" class="voice-status">Gaplashishni boshlash uchun tugmani bosing</p>
+        <p id="voiceHeard" class="voice-heard"></p>
+
+        <div class="voice-controls">
+          <button id="voiceBtn" class="btn btn-big">🎙️ Gaplashishni boshlash</button>
+          <label class="switch">
+            <input type="checkbox" id="speakToggle" checked>
+            <span></span> Mone ovoz bilan javob bersin
+          </label>
+        </div>
+        <p id="voiceNote" class="note"></p>
+      </div>
+    </section>
+
+    <!-- NARXLAR -->
+    <section id="narxlar" class="section">
+      <h2>Narxlar</h2>
+      <p class="section-sub">O'zingizga mos tarifni tanlang.</p>
+      <div class="cards pricing">
+        <article class="card">
+          <h3>Bepul</h3>
+          <p class="price">0 <small>so'm/oy</small></p>
+          <ul><li>Kuniga 20 ta savol</li><li>Oddiy suhbat</li><li>Matn yozish</li></ul>
+          <button class="btn btn-ghost" data-open-auth>Boshlash</button>
+        </article>
+        <article class="card featured">
+          <span class="pill small">Mashhur</span>
+          <h3>Pro</h3>
+          <p class="price">49 000 <small>so'm/oy</small></p>
+          <ul><li>Cheksiz savollar</li><li>Tezkor javoblar</li><li>Ovozli suhbat</li><li>Fayllar bilan ishlash</li></ul>
+          <button class="btn" data-open-auth>Pro'ni tanlash</button>
+        </article>
+        <article class="card">
+          <h3>Biznes</h3>
+          <p class="price">Kelishiladi</p>
+          <ul><li>Jamoa uchun</li><li>Maxsus sozlamalar</li><li>Shaxsiy qo'llab-quvvatlash</li></ul>
+          <button class="btn btn-ghost" data-open-auth>Bog'lanish</button>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="logo"><span class="logo-orb"></span>Mone</div>
+    <p>© 2026 Mone. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <!-- RO'YXATDAN O'TISH OYNASI -->
+  <div id="authModal" class="modal" hidden>
+    <div class="modal-box glass">
+      <button id="closeAuth" class="close" aria-label="Yopish">✕</button>
+      <div class="tabs">
+        <button class="tab active" data-tab="register">Ro'yxatdan o'tish</button>
+        <button class="tab" data-tab="login">Kirish</button>
+      </div>
+
+      <form id="registerForm" class="auth-form" novalidate>
+        <h3>Mone'ga xush kelibsiz 👋</h3>
+        <label>Ismingiz
+          <input type="text" id="regName" placeholder="Masalan: Aziz" required>
+        </label>
+        <label>Email
+          <input type="email" id="regEmail" placeholder="siz@email.com" required>
+        </label>
+        <label>Parol
+          <input type="password" id="regPass" placeholder="Kamida 6 ta belgi" required>
+        </label>
+        <p class="form-msg" id="regMsg"></p>
+        <button type="submit" class="btn btn-block">Hisob yaratish</button>
+      </form>
+
+      <form id="loginForm" class="auth-form" hidden novalidate>
+        <h3>Qaytganingizdan xursandmiz 🙌</h3>
+        <label>Email
+          <input type="email" id="logEmail" placeholder="siz@email.com" required>
+        </label>
+        <label>Parol
+          <input type="password" id="logPass" placeholder="Parolingiz" required>
+        </label>
+        <p class="form-msg" id="logMsg"></p>
+        <button type="submit" class="btn btn-block">Kirish</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
